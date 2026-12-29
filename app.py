@@ -245,6 +245,7 @@ def carregar_dados():
         df[COL_DATA_ENTREGA] = ""
 
     df[COL_FORNECEDOR] = df[COL_FORNECEDOR].fillna("").astype(str)
+    df[COL_OBS] = df[COL_OBS].fillna("").astype(str)
     df[COL_STATUS] = df[COL_STATUS].fillna("Solicitado").astype(str)
     df[COL_PRIORIDADE] = df[COL_PRIORIDADE].fillna("Normal").astype(str)
     df[COL_DATA_ENTREGA] = df[COL_DATA_ENTREGA].fillna("").astype(str)
@@ -515,9 +516,13 @@ with aba_gerenciar:
             nova_obs = st.text_input("Observação de entrega / compras", value=valor_obs)
 
             if st.button("Salvar Atualização", type="primary"):
-                df.at[idx_selecionado, COL_STATUS] = novo_status
-                df.at[idx_selecionado, COL_FORNECEDOR] = novo_fornecedor
-                df.at[idx_selecionado, COL_OBS] = nova_obs
+                for col in [COL_STATUS, COL_FORNECEDOR, COL_OBS, COL_DATA_ENTREGA]:
+                    if col in df.columns:
+                        df[col] = df[col].fillna("").astype(str)
+
+                df.at[idx_selecionado, COL_STATUS] = str(novo_status)
+                df.at[idx_selecionado, COL_FORNECEDOR] = str(novo_fornecedor)
+                df.at[idx_selecionado, COL_OBS] = str(nova_obs)
                 df.at[idx_selecionado, COL_DATA_ENTREGA] = (
                     data_entrega_escolhida.strftime("%d/%m/%Y") if incluir_data else ""
                 )
