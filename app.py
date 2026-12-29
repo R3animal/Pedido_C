@@ -261,13 +261,13 @@ def salvar_dados(df_atualizado):
 # CORES E REALCE DA TABELA
 # ==========================================
 CORES_STATUS = {
-    "entregue":      "background-color: #DCFCE7; color: #064E3B; font-weight: 700;",
-    "em cotação":    "background-color: #FEF3C7; color: #78350F; font-weight: 700;",
-    "solicitado":    "background-color: #DBEAFE; color: #1E3A8A; font-weight: 700;",
-    "em transporte": "background-color: #CCFBF1; color: #115E59; font-weight: 700;",
-    "aprovado":      "background-color: #EDE9FE; color: #4C1D95; font-weight: 700;",
-    "comprado":      "background-color: #E0E7FF; color: #312E81; font-weight: 700;",
-    "cancelado":     "background-color: #FEE2E2; color: #7F1D1D; font-weight: 700;",
+    "solicitado":    "background-color: #E2E8F0; color: #334155; font-weight: 700;", # Cinza-azulado neutro
+    "em cotação":    "background-color: #FEF08A; color: #854D0E; font-weight: 700;", # Amarelo vibrante
+    "aprovado":      "background-color: #E9D5FF; color: #6B21A8; font-weight: 700;", # Roxo / Lilás
+    "comprado":      "background-color: #DBEAFE; color: #1D4ED8; font-weight: 700;", # Azul royal claro
+    "em transporte": "background-color: #FED7AA; color: #9A3412; font-weight: 700;", # Laranja suave
+    "entregue":      "background-color: #DCFCE7; color: #064E3B; font-weight: 700;", # Verde claro
+    "cancelado":     "background-color: #FEE2E2; color: #991B1B; font-weight: 700;", # Vermelho claro
 }
 
 CORES_PRIORIDADE = {
